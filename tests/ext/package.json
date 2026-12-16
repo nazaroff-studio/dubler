@@ -1,0 +1,12 @@
+{
+  "name": "dubler-ext-tests",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test:unit": "node --test unit/*.test.js",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}

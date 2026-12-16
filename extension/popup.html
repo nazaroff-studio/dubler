@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>dubler</title>
+<style>
+  body{font:13px/1.4 -apple-system,Roboto,Arial,sans-serif;margin:0;padding:12px 14px;width:280px;color:#222}
+  h1{font-size:15px;margin:0 0 10px}
+  label{display:block;margin:9px 0 3px;font-weight:600}
+  input[type=text]{width:100%;box-sizing:border-box;padding:4px 6px}
+  input[type=range]{width:200px;vertical-align:middle}
+  .row{display:flex;align-items:center;gap:8px}
+  .val{min-width:36px;text-align:right;color:#555}
+  .radio{font-weight:400;display:inline;margin-right:12px}
+  .status{margin-top:12px;padding:6px 8px;border-radius:4px;background:#f2f2f2;font-size:12px;word-break:break-word}
+  .ok{background:#e8f5e9}.bad{background:#ffebee}
+  button{margin-top:10px}
+  .hint{color:#777;font-size:11px;margin-top:6px}
+</style>
+</head>
+<body>
+<h1 data-i18n="title">Dubler — Russian voice-over</h1>
+<form id="f">
+  <label for="helperUrl" data-i18n="helperUrl">Helper address</label>
+  <input type="text" id="helperUrl" spellcheck="false">
+
+  <label for="duck" data-i18n="duck">Original volume under the dub</label>
+  <div class="row"><input type="range" id="duck" min="0" max="1" step="0.05"><span class="val" id="duckVal"></span></div>
+
+  <label for="dubVolume" data-i18n="dubVolume">Dub volume</label>
+  <div class="row"><input type="range" id="dubVolume" min="0" max="1.5" step="0.05"><span class="val" id="dubVolumeVal"></span></div>
+
+  <label data-i18n="notReady">If the dub is not ready yet</label>
+  <label class="radio"><input type="radio" name="bufferMode" value="wait"> <span data-i18n="wait">wait (pause)</span></label>
+  <label class="radio"><input type="radio" name="bufferMode" value="skip"> <span data-i18n="skip">skip</span></label>
+
+  <label class="radio" style="display:block;margin-top:10px"><input type="checkbox" id="autoDub"> <span data-i18n="autoDub">Turn the dub on automatically</span></label>
+</form>
+<button id="check" type="button" data-i18n="check">Check helper</button>
+<div id="status" class="status">—</div>
+<div class="hint" data-i18n="hint">The “RU” button in the YouTube player or over a Yahoo Finance video turns the dub on and off.</div>
+<script src="common.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

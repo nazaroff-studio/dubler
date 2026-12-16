@@ -1,0 +1,13 @@
+# Main server venv (Python 3.11). TTS engines live in their own venvs (scripts/install_server.sh).
+faster-whisper>=1.2
+fastapi>=0.115
+uvicorn[standard]
+python-multipart
+httpx
+pydantic
+soundfile
+numpy
+num2words
+# CUDA libraries for CTranslate2 (Linux + NVIDIA only; on a Mac ASR runs on the CPU)
+nvidia-cublas-cu12; sys_platform == "linux"
+nvidia-cudnn-cu12==9.*; sys_platform == "linux"

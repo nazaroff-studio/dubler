@@ -1,0 +1,29 @@
+# local data, caches, builds
+.venv/
+.data/
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+.pytest_cache/
+.ruff_cache/
+node_modules/
+tests/ext/test-results/
+tests/ext/playwright-report/
+macapp/.build/
+macapp/build/
+# your settings and keys never belong here
+.env
+*.env
+!config/*.env.example
+dubler.env
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.cer
+*.mobileprovision
+.netrc
+id_*
+dist/

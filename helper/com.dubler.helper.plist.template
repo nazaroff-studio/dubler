@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  launchd LaunchAgent template for the dubler helper (NOT installed automatically).
+  Install:
+    sed "s#__PROJECT__#$HOME/Projects/dubler#g; s#__HOME__#$HOME#g" \
+        helper/com.dubler.helper.plist.template > ~/Library/LaunchAgents/com.dubler.helper.plist
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.dubler.helper.plist
+  Remove:
+    launchctl bootout gui/$(id -u)/com.dubler.helper
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.dubler.helper</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>__PROJECT__/helper/run.sh</string>
+  </array>
+  <key>WorkingDirectory</key><string>__PROJECT__</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key><string>__PROJECT__/.venv/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>ThrottleInterval</key><integer>10</integer>
+  <key>StandardErrorPath</key><string>__HOME__/Library/Logs/dubler-helper.log</string>
+  <key>StandardOutPath</key><string>__HOME__/Library/Logs/dubler-helper.log</string>
+</dict>
+</plist>
